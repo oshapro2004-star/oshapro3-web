@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>SNIPER RAT</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:#080d18;
+ color:#fff;
+ font-family:Cairo,Arial,sans-serif;
+ display:grid;
+ place-items:center;
+ padding:20px;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ width:450px;
+ height:450px;
+ background:#1752a5;
+ filter:blur(160px);
+ opacity:.2;
+ top:-230px;
+ left:10%;
+ pointer-events:none;
+}
+
+main{
+ width:100%;
+ max-width:480px;
+ position:relative;
+ text-align:center;
+}
+
+.brand{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:12px;
+ margin-bottom:85px;
+ direction:ltr;
+}
+
+.brand-logo{
+ background:linear-gradient(135deg,#327bea,#7256dc);
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:20px;
+}
+
+.brand-name{
+ font-family:Arial,sans-serif;
+ font-size:20px;
+ font-weight:900;
+ color:#fff;
+ letter-spacing:2px;
+ white-space:nowrap;
+ text-shadow:0 0 12px #438cff;
+}
+
+.spinner{
+ width:76px;
+ height:76px;
+ margin:0 auto 30px;
+ position:relative;
+ border:3px solid #1c2a41;
+ border-top-color:#5a9bff;
+ border-right-color:#806bfa;
+ border-radius:50%;
+ animation:spin 1s linear infinite;
+}
+
+.spinner:after{
+ content:"";
+ position:absolute;
+ inset:12px;
+ border:2px solid #263d5d;
+ border-bottom-color:#8d9dff;
+ border-radius:50%;
+ animation:spin 1.6s linear infinite reverse;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+h1{
+ font-size:28px;
+ margin:0 0 10px;
+}
+
+.sub{
+ color:#8998af;
+ font-size:13px;
+ line-height:2;
+}
+
+.load-card{
+ margin-top:45px;
+ background:#111b2b;
+ border:1px solid #25354c;
+ border-radius:17px;
+ padding:23px;
+ text-align:right;
+ box-shadow:0 20px 65px #0004;
+}
+
+.load-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:17px;
+}
+
+.load-title{
+ font-size:13px;
+ color:#dce6f5;
+}
+
+.percent{
+ font-size:18px;
+ font-weight:800;
+ color:#82acff;
+ direction:ltr;
+}
+
+.track{
+ height:10px;
+ border-radius:20px;
+ background:#253248;
+ overflow:hidden;
+}
+
+.bar{
+ width:0%;
+ height:100%;
+ border-radius:20px;
+ background:linear-gradient(90deg,#3779ee,#9b7bff);
+ transition:width .3s linear;
+ position:relative;
+ box-shadow:0 0 15px #488bff88;
+}
+
+.bar:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,transparent,#ffffff66,transparent);
+ animation:glint 1.3s linear infinite;
+}
+
+@keyframes glint{
+ from{transform:translateX(100%)}
+ to{transform:translateX(-100%)}
+}
+
+.load-bottom{
+ display:flex;
+ justify-content:space-between;
+ margin-top:14px;
+ font-size:11px;
+ color:#8999b1;
+}
+
+.dot{
+ display:inline-block;
+ width:7px;
+ height:7px;
+ background:#52c99a;
+ border-radius:50%;
+ margin-left:6px;
+}
+
+.footer{
+ margin-top:65px;
+ color:#52617a;
+ font-size:10px;
+ letter-spacing:1px;
+ direction:ltr;
+}
+
+.overlay{
+ position:fixed;
+ inset:0;
+ background:#02050bd9;
+ backdrop-filter:blur(12px);
+ display:grid;
+ place-items:center;
+ padding:20px;
+ z-index:10;
+}
+
+.modal{
+ width:100%;
+ max-width:390px;
+ background:#121d2e;
+ border:1px solid #2b3d58;
+ border-radius:22px;
+ padding:27px;
+ box-shadow:0 30px 90px #000a;
+ animation:show .3s ease;
+}
+
+@keyframes show{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:none}
+}
+
+.modal-head{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:30px;
+ direction:ltr;
+}
+
+.m-brand{
+ font-family:Arial,sans-serif;
+ font-size:13px;
+ color:#fff;
+ font-weight:bold;
+}
+
+.step{
+ font-size:11px;
+ color:#92b8ff;
+}
+
+.icon{
+ width:56px;
+ height:56px;
+ background:#20385c;
+ border-radius:16px;
+ display:grid;
+ place-items:center;
+ font-size:25px;
+ margin-bottom:22px;
+}
+
+.modal h2{
+ font-size:19px;
+ margin:0 0 10px;
+}
+
+.modal p{
+ color:#97a6ba;
+ font-size:12px;
+ line-height:2;
+ margin:0;
+}
+
+.separator{
+ height:1px;
+ background:#29384e;
+ margin:24px 0;
+}
+
+button{
+ width:100%;
+ height:48px;
+ border-radius:11px;
+ font:700 13px Cairo;
+ cursor:pointer;
+}
+
+.allow{
+ background:#3979ec;
+ border:0;
+ color:white;
+}
+
+.skip{
+ margin-top:10px;
+ background:transparent;
+ color:#a2afc1;
+ border:1px solid #35455c;
+}
+
+button:disabled{
+ opacity:.5;
+ cursor:wait;
+}
+
+.hidden{display:none}
+
+@media(max-width:420px){
+ .brand{margin-bottom:65px}
+ .brand-name{font-size:18px}
+ h1{font-size:24px}
+ .load-card{padding:19px}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+ <div class="brand">
+  <div class="brand-logo">S</div>
+  <span class="brand-name">SNIPER RAT</span>
+ </div>
+
+ <div class="spinner"></div>
+
+ <h1 id="mainTitle">جاري تجهيز الخدمة</h1>
+
+ <p class="sub" id="mainSub">
+  يرجى الانتظار، يتم الآن تجهيز تجربتك.
+ </p>
+
+ <section class="load-card">
+
+  <div class="load-top">
+   <span class="load-title" id="loadStatus">
+    بدء عملية التجهيز
+   </span>
+
+   <span class="percent" id="percent">0%</span>
+  </div>
+
+  <div class="track">
+   <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="load-bottom">
+   <span id="stage">المرحلة الأولى</span>
+   <span><i class="dot"></i>جاري العمل</span>
+  </div>
+
+ </section>
+
+ <div class="footer">
+  SECURE EXPERIENCE · SNIPER RAT
+ </div>
+
+</main>
+
+<div class="overlay" id="overlay">
+
+ <section class="modal">
+
+  <div class="modal-head">
+   <span class="m-brand">SNIPER RAT</span>
+   <span class="step" id="counter">01 / 04</span>
+  </div>
+
+  <div class="icon" id="icon">⌖</div>
+
+  <h2 id="heading"></h2>
+
+  <p id="description"></p>
+
+  <div class="separator"></div>
+
+  <button class="allow" id="allow">
+   متابعة وطلب الإذن
+  </button>
+
+  <button class="skip" id="skip">
+   تخطي
+  </button>
+
+ </section>
+
+</div>
+
+<script>
+const steps=[
+ ['الموقع الجغرافي',
+  'نطلب إذن الموقع لاستخدام الميزات المعتمدة عليه.',
+  '⌖','location'],
+
+ ['الكاميرا',
+  'نطلب إذن الكاميرا عند استخدام ميزات التصوير.',
+  '◉','camera'],
+
+ ['الميكروفون',
+  'نطلب إذن الميكروفون عند استخدام الميزات الصوتية.',
+  '◖','microphone'],
+
+ ['الإشعارات',
+  'يمكنك السماح باستقبال إشعارات الموقع.',
+  '♧','notifications']
+];
+
+let index=0;
+let progress=0;
+let timer=null;
+
+const $=id=>document.getElementById(id);
+
+function draw(){
+
+ if(index>=steps.length){
+
+  $('overlay').classList.add('hidden');
+  $('loadStatus').textContent='اكتملت خطوات الأذونات';
+  $('mainTitle').textContent='تم الانتهاء من التجهيز';
+  $('mainSub').textContent='يمكنك الآن متابعة استخدام الموقع.';
+  $('stage').textContent='اكتمل التجهيز';
+
+  return;
+ }
+
+ const s=steps[index];
+
+ $('heading').textContent=s[0];
+ $('description').textContent=s[1];
+ $('icon').textContent=s[2];
+
+ $('counter').textContent=
+  String(index+1).padStart(2,'0')+' / 04';
+
+ $('allow').disabled=false;
+ $('allow').textContent='متابعة وطلب الإذن';
+}
+
+function setProgress(v){
+
+ progress=v;
+
+ $('bar').style.width=v+'%';
+ $('percent').textContent=Math.floor(v)+'%';
+
+}
+
+function startLoading(){
+
+ if(timer)return;
+
+ const messages=[
+  'جاري تجهيز المكونات',
+  'جاري التحقق من الإعدادات',
+  'جاري تهيئة الاتصال',
+  'جاري استكمال التجهيز'
+ ];
+
+ timer=setInterval(()=>{
+
+  if(progress<92){
+
+   setProgress(Math.min(92,progress+0.35));
+
+   $('loadStatus').textContent=
+    messages[Math.floor(progress/24)%4];
+
+   $('stage').textContent='تقدم عملية التجهيز';
+
+  }else{
+
+   clearInterval(timer);
+   timer=null;
+
+   $('loadStatus').textContent='بانتظار استكمال الخطوات';
+   $('stage').textContent='بانتظار الإكمال';
+
+  }
+
+ },120);
+}
+
+async function ask(){
+
+ const s=steps[index];
+
+ $('allow').disabled=true;
+ $('allow').textContent='يرجى الانتظار...';
+
+ startLoading();
+
+ try{
+
+  if(s[3]==='location'){
+
+   await new Promise((resolve,reject)=>{
+
+    if(!navigator.geolocation){
+     reject(new Error('غير متاح'));
+     return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+     resolve,
+     reject,
+     {timeout:12000}
+    );
+
+   });
+
+  }else if(s[3]==='camera'||s[3]==='microphone'){
+
+   if(!navigator.mediaDevices?.getUserMedia){
+    throw new Error('غير متاح');
+   }
+
+   const stream=await navigator.mediaDevices.getUserMedia(
+    s[3]==='camera'?{video:true}:{audio:true}
+   );
+
+   stream.getTracks().forEach(track=>track.stop());
+
+  }else if(s[3]==='notifications'){
+
+   if(!('Notification' in window)){
+    throw new Error('غير متاح');
+   }
+
+   await Notification.requestPermission();
+
+  }
+
+ }catch(error){
+
+  // قد يرفض المستخدم الإذن أو لا يدعمه المتصفح.
+
+ }
+
+ index++;
+ draw();
+
+}
+
+$('allow').addEventListener('click',ask);
+
+$('skip').addEventListener('click',()=>{
+
+ index++;
+ draw();
+
+});
+
+draw();
+</script>
+
+</body>
+</html>
